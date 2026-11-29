@@ -95,7 +95,8 @@ describe("ffmpegPath", () => {
   it("prefers CLIPY_FFMPEG over a copy on PATH", () => {
     const onPath = tempDir();
     stub(onPath, "ffmpeg");
-    const chosen = stub(tempDir(), "mine-ffmpeg");
+    // Forward slashes, so the "linux" lookup treats this as an explicit path on Windows too.
+    const chosen = stub(tempDir(), "mine-ffmpeg").replace(/\\/g, "/");
     expect(ffmpegPath("linux", { PATH: onPath, CLIPY_FFMPEG: chosen })).toBe(chosen);
   });
 
@@ -124,7 +125,8 @@ describe("ffprobePath", () => {
     const onPath = tempDir();
     stub(onPath, "ffmpeg");
     stub(onPath, "ffprobe");
-    const chosen = stub(tempDir(), "mine-ffprobe");
+    // Forward slashes, so the "linux" lookup treats this as an explicit path on Windows too.
+    const chosen = stub(tempDir(), "mine-ffprobe").replace(/\\/g, "/");
     expect(ffprobePath("linux", { PATH: onPath, CLIPY_FFPROBE: chosen })).toBe(chosen);
     expect(ffprobePath("linux", { PATH: onPath, CLIPY_FFPROBE: "/nope/ffprobe" })).toBeNull();
   });
